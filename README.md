@@ -1,5 +1,7 @@
 # verifier-gate
 
+![license MIT](https://img.shields.io/badge/license-MIT-green) ![python 3.9+](https://img.shields.io/badge/python-3.9+-blue) ![dependencies none](https://img.shields.io/badge/dependencies-none-brightgreen) ![tests 9 passing](https://img.shields.io/badge/tests-9%20passing-brightgreen) ![built from a lecture](https://img.shields.io/badge/built%20from-a%20lecture-8A2BE2)
+
 **An agent loop that can only ship what a program approves.**
 
 You write the check first. The generator runs against it. Nothing is accepted
@@ -129,3 +131,7 @@ genuinely fails on attempt 1 and genuinely passes on attempt 2.
 ## License
 
 MIT — see [LICENSE](LICENSE). All code here is original; nothing is vendored.
+
+---
+
+Built from a real lecture, quoted verbatim with timestamps in [LECTURE.md](LECTURE.md) — not a rehash of a rehash. If it made the idea click, ⭐ it.
