@@ -117,6 +117,14 @@ MIT — see [LICENSE](LICENSE). All code here is original; nothing is vendored.
 
 <div align="center">
 
+**The lecture moment this repo is built from:**
+
+<img src="assets/lecture-verify.gif" width="560" alt="Karpathy: automate what you can specify — and what you can verify">
+
+<sub>Andrej Karpathy — <a href="https://www.youtube.com/watch?v=96jN2OCOfLs">From Vibe Coding to Agentic Engineering</a> · 10:09</sub>
+
+<br><br>
+
 Built from a real lecture, quoted verbatim with timestamps in [LECTURE.md](LECTURE.md) — not a rehash of a rehash.<br>If it made the idea click, ⭐ it.
 
 </div>
