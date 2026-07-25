@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#12161c" stroke="#2a3038" stroke-width="2"/>
+  <!-- the gate: two posts; only verified work passes between them -->
+  <rect x="34" y="34" width="9" height="60" rx="4" fill="#e3b341"/>
+  <rect x="85" y="34" width="9" height="60" rx="4" fill="#e3b341"/>
+  <!-- verified → green check passes -->
+  <path d="M52 66 L61 76 L79 50" fill="none" stroke="#3fb950" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

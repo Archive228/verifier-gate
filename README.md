@@ -1,22 +1,33 @@
-# verifier-gate
+<div align="center">
 
-![license MIT](https://img.shields.io/badge/license-MIT-green) ![python 3.9+](https://img.shields.io/badge/python-3.9+-blue) ![dependencies none](https://img.shields.io/badge/dependencies-none-brightgreen) ![tests 9 passing](https://img.shields.io/badge/tests-9%20passing-brightgreen) ![built from a lecture](https://img.shields.io/badge/built%20from-a%20lecture-8A2BE2)
+<img src="assets/logo.svg" width="104" alt="verifier-gate logo">
+
+# verifier-gate
 
 **An agent loop that can only ship what a program approves.**
 
-You write the check first. The generator runs against it. Nothing is accepted
-because it looked right in a diff — it is accepted because a verifier said so,
-or it is not accepted at all.
+[Lecture → code](LECTURE.md) · [Run it](#run-it) · [Write your own task](#write-your-own-task)
+
+![license MIT](https://img.shields.io/badge/license-MIT-3fb950) &nbsp;![python 3.9+](https://img.shields.io/badge/python-3.9+-79c0ff) &nbsp;![zero dependencies](https://img.shields.io/badge/dependencies-none-3fb950) &nbsp;![tests 9 passing](https://img.shields.io/badge/tests-9%20passing-3fb950)
+
+![one command](https://img.shields.io/badge/run-one%20command-e3b341) &nbsp;![no API key](https://img.shields.io/badge/setup-none%20·%20offline-e3b341) &nbsp;![built from a lecture](https://img.shields.io/badge/built%20from-a%20lecture-8957e5)
+
+<br>
+
+<img src="assets/demo.svg" width="780" alt="./run.sh — attempt 1 fails on '0s', attempt 2 passes">
+
+</div>
+
+---
+
+You write the check first. The generator runs against it. Nothing is accepted because it looked right in a diff — it is accepted because a verifier said so, or it is not accepted at all.
 
 Built from one line in Karpathy's *From Vibe Coding to Agentic Engineering*:
 
-> "traditional computers can easily automate what you can **specify** in code.
-> And this latest round of LLMs can easily automate what you can **verify**."
+> "traditional computers can easily automate what you can **specify** in code. And this latest round of LLMs can easily automate what you can **verify**."
 > — [10:09](https://www.youtube.com/watch?v=96jN2OCOfLs&t=609s)
 
 Full timestamped map of lecture → code: [LECTURE.md](LECTURE.md).
-
----
 
 ## Run it
 
@@ -28,24 +39,7 @@ cd verifier-gate
 ./run.sh
 ```
 
-```
-task     parse_duration
-gate     composed verifier, written before generation
-source   scripted (offline)
-──────────────────────────────────────────────────────────────
-attempt 1: FAIL (1)
-    parse_duration('0s',) raised:
-    ValueError: invalid literal for int() with base 10: '0s'
-attempt 2: PASS
-──────────────────────────────────────────────────────────────
-ACCEPTED after 2 attempt(s)
-```
-
-Attempt 1 is the interesting one. It is a clean regex that is correct on every
-input a person would think to try — `1h52m`, `30m`, `2h`, `45s`. It dies on
-`"0s"`, because `if seconds:` is false for the string `"0"` and the `or int(text)`
-fallback then runs on the whole input. Nobody catches that by reading it.
-That is the jaggedness the lecture is about, and the reason the gate exists.
+Attempt 1 is the interesting one: a clean regex that is correct on every input a person would think to try — `1h52m`, `30m`, `2h`, `45s`. It dies on `"0s"`, because `if seconds:` is false for the string `"0"` and the `or int(text)` fallback then runs on the whole input. Nobody catches that by reading it. That is the jaggedness the lecture is about, and the reason the gate exists.
 
 With a real model:
 
@@ -57,8 +51,6 @@ export ANTHROPIC_API_KEY=...
 
 Same loop. The verifier does not know or care which generator produced the code.
 
----
-
 ## The shape
 
 ```
@@ -68,8 +60,6 @@ Task ─── brief ──────────► Generator ──► candi
                     fail → failures become the next attempt's context
                     budget exhausted → ship nothing
 ```
-
-Three files, ~200 lines total:
 
 | file | what it is |
 |---|---|
@@ -103,8 +93,7 @@ result = run_gate(TASK, ClaudeGenerator(), max_attempts=5, on_event=print)
 print(result.source if result.accepted else "rejected")
 ```
 
-The cases you write are the specification. Write the ones you would be
-embarrassed to get wrong, then the ones you would not have thought of.
+The cases you write are the specification. Write the ones you would be embarrassed to get wrong, then the ones you would not have thought of.
 
 ## Tests
 
@@ -112,21 +101,13 @@ embarrassed to get wrong, then the ones you would not have thought of.
 python3 -m unittest discover -s tests -v    # 9 tests
 ```
 
-They test the gate, not the generated code — including that the shipped demo
-genuinely fails on attempt 1 and genuinely passes on attempt 2.
-
----
+They test the gate, not the generated code — including that the shipped demo genuinely fails on attempt 1 and genuinely passes on attempt 2.
 
 ## Honest limits
 
-- **`exec()` runs the candidate in-process.** Fine when you wrote the task and the
-  generator is scripted. Not fine for real model output on a machine you care
-  about — put it in a container or a VM first.
-- **Only works where a real check exists.** Code, parsing, data shapes, math.
-  There is no verifier here for "is this copy any good", and a gate that pretended
-  otherwise would be worse than no gate.
-- **The budget is load-bearing.** A loop that cannot satisfy its own verifier will
-  burn attempts forever; `max_attempts` makes it fail closed and ship nothing.
+- **`exec()` runs the candidate in-process.** Fine when you wrote the task and the generator is scripted. Not fine for real model output on a machine you care about — put it in a container or a VM first.
+- **Only works where a real check exists.** Code, parsing, data shapes, math. There is no verifier here for "is this copy any good", and a gate that pretended otherwise would be worse than no gate.
+- **The budget is load-bearing.** A loop that cannot satisfy its own verifier will burn attempts forever; `max_attempts` makes it fail closed and ship nothing.
 
 ## License
 
@@ -134,4 +115,8 @@ MIT — see [LICENSE](LICENSE). All code here is original; nothing is vendored.
 
 ---
 
-Built from a real lecture, quoted verbatim with timestamps in [LECTURE.md](LECTURE.md) — not a rehash of a rehash. If it made the idea click, ⭐ it.
+<div align="center">
+
+Built from a real lecture, quoted verbatim with timestamps in [LECTURE.md](LECTURE.md) — not a rehash of a rehash.<br>If it made the idea click, ⭐ it.
+
+</div>

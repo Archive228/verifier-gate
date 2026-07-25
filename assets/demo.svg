@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="358" rx="12" fill="#12161c" stroke="#2a3038"/>
+  <rect x="1" y="1" width="898" height="40" rx="12" fill="#1b212a"/>
+  <rect x="1" y="28" width="898" height="13" fill="#1b212a"/>
+  <line x1="1" y1="41" x2="899" y2="41" stroke="#2a3038"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+  <text x="88" y="26" fill="#8b949e" font-size="13">verifier-gate — ./run.sh</text>
+  <g font-size="14.5">
+    <text x="26" y="76"><tspan fill="#7ee787">$</tspan> <tspan fill="#e6edf3">./run.sh</tspan></text>
+    <text x="26" y="100" fill="#6e7681">──────────────────────────────────────────────────────</text>
+    <text x="26" y="124"><tspan fill="#c9d1d9">task    </tspan> <tspan fill="#e3b341" font-weight="bold">parse_duration</tspan>   <tspan fill="#6e7681">verifier written BEFORE generation</tspan></text>
+    <text x="26" y="148" fill="#6e7681">──────────────────────────────────────────────────────</text>
+    <text x="26" y="176"><tspan fill="#ffa657">attempt 1: FAIL</tspan>  <tspan fill="#6e7681">— a clean regex, correct on every case a human tries</tspan></text>
+    <text x="60" y="200" fill="#f85149">parse_duration('0s') → ValueError: invalid literal for int()</text>
+    <text x="26" y="228"><tspan fill="#6e7681">the empty-ish "0" slips through `if seconds:` — you don't catch it in a diff</tspan></text>
+    <text x="26" y="256"><tspan fill="#3fb950" font-weight="bold">attempt 2: PASS</tspan>  <tspan fill="#6e7681">— rewritten against the verifier's failure text</tspan></text>
+    <text x="26" y="284" fill="#6e7681">──────────────────────────────────────────────────────</text>
+    <text x="26" y="312"><tspan fill="#3fb950" font-weight="bold">ACCEPTED after 2 attempt(s)</tspan> <tspan fill="#6e7681">— because a program said so, not a vibe</tspan></text>
+  </g>
+</svg>
